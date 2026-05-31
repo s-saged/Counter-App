@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>counter
+    </title>
+</head>
+<body>
+    <div class="content">
+        <h1>Counter App</h1>
+        <h1 id="counter">0 : 0 : 0 : 0</h1>
+
+        <div class="btn">
+        <button onclick="timer()">Start</button>
+        <button id="end">Stop</button>
+        <button id="reset">Reset</button>
+        </div>
+    </div>
+
+
+    
+    <style>
+        *{
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        #counter{
+            font-weight: bolder;
+            font-size: 100px;
+            color: white;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            background-image: linear-gradient(red , blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .content{
+             border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 1000px;
+            height: 500px;
+            background-image: linear-gradient(blue , red);
+        }
+
+        button{
+            padding: 10px;
+            color: #000;
+            background-color: #fff;
+            border: black solid 2px;
+            border-radius: 5px;
+            width: 100px;
+            margin: 10px;
+        }
+        
+    </style>
+
+
+
+    <script>
+        
+        function timer() {
+            let count = 0
+            let f = 0
+            let s = 0
+            let m = 0
+            let h = 0
+
+            let time = setInterval(
+                () => {
+                    f ++
+                    if(f >= 1000){
+                        f = 0
+                        s++
+                    }
+                    if(s >= 60){
+                        s = 0
+                        m++ 
+                    }
+                     if(m >= 60){
+                        m = 0
+                        h++
+                    } 
+                    
+                    count = h + " " + ":" + " " + m + " " + ":" + " " + s  + " " + ":" + f
+                document.getElementById("counter").innerText = count
+
+                    
+                },1
+                
+            )
+            document.getElementById("end").addEventListener("click" ,
+            () => {
+                
+                clearInterval(time)
+            })
+            document.getElementById("reset").addEventListener("click" , () => {
+                f = 0
+                s = 0
+                m = 0
+                h = 0
+                count = h + " " + ":" + " " + m + " " + ":" + " " + s  + " " + ":" + f
+                document.getElementById("counter").innerText = count
+                
+            })
+        }
+
+         
+    </script>
+</body>
+</html>
