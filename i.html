@@ -66,23 +66,28 @@
         
         function timer() {
             let count = 0
+            let f = 0
             let s = 0
             let m = 0
             let h = 0
 
             let time = setInterval(
                 () => {
-                    s ++
+                    f ++
+                    if(f >= 1000){
+                        f = 0
+                        s++
+                    }
                     if(s >= 60){
                         s = 0
                         m++ 
                     }
-                    else if(m >= 60){
+                     if(m >= 60){
                         m = 0
                         h++
                     } 
                     
-                    count = h + " " + ":" + " " + m + " " + ":" + " " + s 
+                    count = h + " " + ":" + " " + m + " " + ":" + " " + s  + " " + ":" + f
                 document.getElementById("counter").innerText = count
 
                     
@@ -95,10 +100,11 @@
                 clearInterval(time)
             })
             document.getElementById("reset").addEventListener("click" , () => {
+                f = 0
                 s = 0
                 m = 0
                 h = 0
-                count = h + " " + ":" + " " + m + " " + ":" + " " + s 
+                count = h + " " + ":" + " " + m + " " + ":" + " " + s  + " " + ":" + f
                 document.getElementById("counter").innerText = count
                 
             })
